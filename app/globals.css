@@ -128,3 +128,76 @@
     @apply font-sans;
   }
 }
+.theme-editorial {
+  --background: oklch(0.99 0.01 75);
+  --foreground: oklch(0.25 0.02 75);
+  --card: oklch(1 0 75);
+  --card-foreground: oklch(0.25 0.02 75);
+  --popover: oklch(1 0 75);
+  --popover-foreground: oklch(0.25 0.02 75);
+  --primary: oklch(0.4 0.1 75);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.9 0.03 75);
+  --secondary-foreground: oklch(0.3 0.05 75);
+  --muted: oklch(0.95 0.02 75);
+  --muted-foreground: oklch(0.5 0.03 75);
+  --accent: oklch(0.95 0.02 75);
+  --accent-foreground: oklch(0.3 0.05 75);
+  --destructive: oklch(0.5 0.2 20);
+  --border: oklch(0.9 0.02 75);
+  --input: oklch(0.9 0.02 75);
+  --ring: oklch(0.4 0.1 75);
+  --radius: 0.25rem;
+}
+
+
+.theme-minimal {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.45 0.1 160);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0 0);
+  --input: oklch(0.9 0 0);
+  --radius: 0rem;
+}
+
+.theme-vibrant {
+  --background: oklch(0.96 0.05 340);
+  --foreground: oklch(0.2 0.05 340);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.05 340);
+  --primary: oklch(0.6 0.25 15);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.145 0 0);
+  --input: oklch(0.145 0 0);
+  --radius: 1.5rem;
+}
+
+.theme-urban {
+  --background: oklch(0.95 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.98 0 0);
+  --card-foreground: oklch(0.2 0 0);
+  --primary: oklch(0.4 0.2 270);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.3 0 0);
+  --input: oklch(0.3 0 0);
+  --radius: 0rem;
+}
+
+.theme-soft {
+  --background: oklch(0.98 0.01 50);
+  --foreground: oklch(0.3 0.02 50);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.3 0.02 50);
+  --primary: oklch(0.6 0.15 10);
+  --primary-foreground: oklch(1 0 0);
+  --border: oklch(0.9 0.01 50);
+  --input: oklch(0.9 0.01 50);
+  --radius: 2rem;
+}
+

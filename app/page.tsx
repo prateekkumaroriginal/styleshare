@@ -1,65 +1,83 @@
-import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
+  const designs = [
+    {
+      id: "1",
+      name: "Editorial Luxe",
+      description: "Magazine-style, warm amber, elegant typography",
+      color: "bg-amber-100 dark:bg-amber-900/30",
+    },
+    {
+      id: "2",
+      name: "Neo Minimal",
+      description: "Forest green, crisp lines, generous whitespace",
+      color: "bg-emerald-100 dark:bg-emerald-900/30",
+    },
+    {
+      id: "3",
+      name: "Vibrant Pop",
+      description: "Coral pink, bold shapes, playful gradients",
+      color: "bg-rose-100 dark:bg-rose-900/30",
+    },
+    {
+      id: "4",
+      name: "Urban Streetwear",
+      description: "Electric indigo, high contrast, sharp edges",
+      color: "bg-indigo-100 dark:bg-indigo-900/30",
+    },
+    {
+      id: "5",
+      name: "Soft Elegance",
+      description: "Dusty rose, rounded corners, soft shadows",
+      color: "bg-pink-100 dark:bg-pink-900/30",
+    },
+  ];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col min-h-screen items-center py-20 px-4 bg-zinc-50 dark:bg-zinc-950 font-sans">
+      <div className="w-full max-w-3xl space-y-12">
+        <div className="text-center space-y-4">
+          <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            Welcome to Threadly
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
+            A hyperlocal clothing rental & resale marketplace. Choose a design variation below to explore the prototype.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid gap-4">
+          {designs.map((design) => (
+            <Link
+              key={design.id}
+              href={`/${design.id}`}
+              className="group block rounded-2xl border border-zinc-200 bg-white p-6 transition-all hover:border-zinc-300 hover:shadow-sm dark:border-zinc-800 dark:bg-zinc-900 dark:hover:border-zinc-700"
+            >
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div
+                    className={`h-12 w-12 rounded-xl flex items-center justify-center font-bold text-lg ${design.color} text-zinc-900 dark:text-zinc-100`}
+                  >
+                    /{design.id}
+                  </div>
+                  <div>
+                    <h2 className="text-xl font-semibold text-zinc-900 dark:text-zinc-50">
+                      {design.name}
+                    </h2>
+                    <p className="text-sm text-zinc-500 dark:text-zinc-400">
+                      {design.description}
+                    </p>
+                  </div>
+                </div>
+                <div className="text-zinc-400 transition-transform group-hover:translate-x-1 group-hover:text-zinc-600 dark:group-hover:text-zinc-300">
+                  <ArrowRight className="h-6 w-6" />
+                </div>
+              </div>
+            </Link>
+          ))}
         </div>
-      </main>
+      </div>
     </div>
   );
 }
